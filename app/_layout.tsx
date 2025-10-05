@@ -1,0 +1,29 @@
+import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import "react-native-reanimated";
+
+import { useColorScheme } from "@/hooks/use-color-scheme";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+
+export const unstable_settings = {
+	anchor: "(drawer)",
+};
+
+export default function RootLayout() {
+	const colorScheme = useColorScheme();
+
+	return (
+		<ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+			<SafeAreaProvider>
+				<SafeAreaView style={{ flex: 1, paddingTop: 0 }} edges={["top", "bottom"]}>
+					<Stack>
+						<Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+						<Stack.Screen name="modal" options={{ headerShown: false }} />
+					</Stack>
+					<StatusBar style="auto" />
+				</SafeAreaView>
+			</SafeAreaProvider>
+		</ThemeProvider>
+	);
+}
